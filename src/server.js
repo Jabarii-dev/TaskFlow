@@ -54,7 +54,7 @@ app.use((req, res, next) => {
 });
 
 // Body parsing and static file serving
-app.use(express.json());
+app.use(express.json(), (req, _res, next) => { if (req.body === undefined) req.body = {}; next(); });
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // API Routes
